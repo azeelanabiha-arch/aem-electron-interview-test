@@ -1,0 +1,79 @@
+<header class="dashboard-header">
+  <div class="dashboard-title">Dashboard</div>
+
+  <button
+    type="button"
+    class="sign-out-button"
+    (click)="signOut()"
+  >
+    ⇥ Sign Out
+  </button>
+</header>
+
+<main class="dashboard-content">
+  <div class="loading-message" *ngIf="isLoading">
+    Loading dashboard...
+  </div>
+
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
+    <h1 class="section-title">Overview</h1>
+
+    <div class="chart-grid">
+      <section class="dashboard-card">
+        <div class="card-heading">Card Title</div>
+
+        <div class="chart-container">
+          <canvas
+            baseChart
+            [type]="'doughnut'"
+            [data]="donutChartData"
+            [options]="donutChartOptions"
+          >
+          </canvas>
+        </div>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="card-heading">Card Title</div>
+
+        <div class="chart-container">
+          <canvas
+            baseChart
+            [type]="'bar'"
+            [data]="barChartData"
+            [options]="barChartOptions"
+          >
+          </canvas>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="user-list-title">User List</h2>
+
+    <div class="table-responsive">
+      <table class="table user-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>User Name</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let user of users; let index = index">
+            <td>{{ index + 1 }}</td>
+            <td>{{ user.firstName }}</td>
+            <td>{{ user.lastName }}</td>
+            <td>@{{ user.username }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

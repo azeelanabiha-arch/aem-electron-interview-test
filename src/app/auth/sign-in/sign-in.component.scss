@@ -1,0 +1,53 @@
+:host {
+  display: block;
+}
+
+.sign-in-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 20px;
+}
+
+.sign-in-card {
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #aaaaaa;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.sign-in-header {
+  padding: 11px 20px;
+  text-align: center;
+  background-color: #f7f7f7;
+  color: #222222;
+  font-size: 16px;
+}
+
+form {
+  padding: 40px 20px 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-control {
+  height: 42px;
+  font-size: 14px;
+}
+
+.btn {
+  min-width: 100px;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
