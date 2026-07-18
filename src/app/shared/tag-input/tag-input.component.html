@@ -1,0 +1,30 @@
+<div
+  class="tag-input-container"
+  [class.disabled]="isDisabled"
+>
+  <span
+    class="tag"
+    *ngFor="let tag of tags; let index = index"
+  >
+    {{ tag }}
+
+    <button
+      type="button"
+      class="remove-tag"
+      [disabled]="isDisabled"
+      (click)="removeTag(index)"
+      [attr.aria-label]="'Remove ' + tag"
+    >
+      ×
+    </button>
+  </span>
+
+  <input
+    type="text"
+    class="tag-text-input"
+    placeholder="Type and press Enter"
+    [disabled]="isDisabled"
+    (keydown)="addTag($event)"
+    (blur)="markAsTouched()"
+  />
+</div>

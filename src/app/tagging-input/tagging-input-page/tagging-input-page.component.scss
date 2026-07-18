@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.tagging-page {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+
+.page-title {
+  margin: 0 0 25px;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+}
+
+.sample-card {
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.card-header {
+  padding: 18px 25px;
+  border-bottom: 1px solid #dddddd;
+  background-color: #f7f7f7;
+  font-size: 19px;
+}
+
+.sample-form {
+  padding: 28px 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+}
+
+.form-control,
+.input-group-text {
+  height: 48px;
+}
+
+.tag-note {
+  display: block;
+  margin-top: 8px;
+  color: #009ac7;
+  font-size: 13px;
+}
+
+.json-preview {
+  min-height: 450px;
+  padding: 25px;
+  border-radius: 5px;
+  background-color: #f7f8fa;
+}
+
+.json-preview pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 15px;
+  color: #111111;
+}
+
+.model-example {
+  max-width: 550px;
+  margin-top: 35px;
+  padding: 25px;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+}
+
+.model-example h2 {
+  margin: 0 0 15px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.model-value {
+  margin-top: 12px;
+  color: #555555;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .sample-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .name-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .json-preview {
+    min-height: auto;
+  }
+}

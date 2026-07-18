@@ -18,6 +18,13 @@ const routes: Routes = [
       )
   },
   {
+  path: 'tagging-input',
+  loadChildren: () =>
+    import('./tagging-input/tagging-input.module').then(
+      module => module.TaggingInputModule
+    )
+  },
+  {
     path: '',
     redirectTo: 'sign-in',
     pathMatch: 'full'

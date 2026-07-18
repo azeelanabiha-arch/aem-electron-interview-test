@@ -1,0 +1,91 @@
+<main class="tagging-page">
+  <h1 class="page-title">Custom Tagging Input</h1>
+
+  <div class="sample-grid">
+    <section class="sample-card">
+      <div class="card-header">
+        Sample Form
+      </div>
+
+      <form
+        class="sample-form"
+        [formGroup]="sampleForm"
+      >
+        <div class="form-group">
+          <label>Name</label>
+
+          <div class="name-grid">
+            <input
+              type="text"
+              class="form-control"
+              formControlName="firstName"
+              placeholder="First name"
+            />
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="lastName"
+              placeholder="Last name"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+
+          <input
+            type="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="Email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Phone</label>
+
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text">+60</span>
+            </div>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="phone"
+              placeholder="Phone number"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Skills</label>
+
+            <!-- Reactive Form -->
+          <app-tag-input formControlName="skills"></app-tag-input>
+
+          <small class="tag-note">
+            <strong>Note:</strong>
+            Type a skill and press Enter or comma to add it.
+          </small>
+        </div>
+      </form>
+    </section>
+
+    <section class="json-preview">
+      <pre>{{ sampleForm.value | json }}</pre>
+    </section>
+  </div>
+
+  <section class="model-example">
+    <h2>ngModel Example</h2>
+
+    <!-- Model/ngModel -->
+    <app-tag-input [(ngModel)]="modelSkills"></app-tag-input>
+
+    <div class="model-value">
+      Model value: {{ modelSkills | json }}
+    </div>
+  </section>
+</main>
