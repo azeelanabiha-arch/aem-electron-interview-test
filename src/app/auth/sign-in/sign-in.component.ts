@@ -43,8 +43,8 @@ export class SignInComponent implements OnInit {
     this.isLoading = true;
 
     this.authService.login(this.loginForm.value).subscribe({
-      next: token => {
-        this.authService.saveToken(token);
+      next: result => {
+        this.authService.saveSession(result);
         this.isLoading = false;
         this.router.navigate(['/dashboard']);
       },

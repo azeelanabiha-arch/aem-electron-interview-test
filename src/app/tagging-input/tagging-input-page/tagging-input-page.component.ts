@@ -3,6 +3,9 @@ import {
   FormBuilder,
   FormGroup
 } from '@angular/forms';
+import { Router } from '@angular/router';
+
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-tagging-input-page',
@@ -17,7 +20,11 @@ export class TaggingInputPageComponent implements OnInit {
     'CSS'
   ];
 
-  constructor(private formBuilder: FormBuilder) {}
+  constructor(
+    private formBuilder: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.sampleForm = this.formBuilder.group({
@@ -27,5 +34,10 @@ export class TaggingInputPageComponent implements OnInit {
       phone: ['123456789'],
       skills: [['skill 1', 'skill 2']]
     });
+  }
+
+  signOut(): void {
+    this.authService.logout();
+    this.router.navigate(['/sign-in']);
   }
 }

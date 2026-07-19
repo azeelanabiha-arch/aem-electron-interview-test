@@ -17,6 +17,7 @@ export class DashboardComponent implements OnInit {
   users: TableUser[] = [];
   isLoading = true;
   errorMessage = '';
+  isOfflineSession = false;
 
   donutChartData: ChartData<'doughnut'> = {
     labels: [],
@@ -71,6 +72,7 @@ export class DashboardComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.isOfflineSession = this.authService.isOfflineSession();
     this.loadDashboard();
   }
 
@@ -114,13 +116,15 @@ export class DashboardComponent implements OnInit {
         console.error('Dashboard error:', error);
         this.isLoading = false;
 
-        if (error.status === 401) {
+        if (error.status === 401 && !this.isOfflineSession) {
           this.authService.logout();
           this.router.navigate(['/sign-in']);
           return;
         }
 
-        this.errorMessage = 'Unable to load dashboard data.';
+        this.errorMessage = this.isOfflineSession
+          ? 'You are signed in using locally stored credentials. Dashboard data requires an internet connection.'
+          : 'Unable to load dashboard data.';
       }
     });
   }

@@ -18,11 +18,12 @@ const routes: Routes = [
       )
   },
   {
-  path: 'tagging-input',
-  loadChildren: () =>
-    import('./tagging-input/tagging-input.module').then(
-      module => module.TaggingInputModule
-    )
+    path: 'tagging-input',
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import('./tagging-input/tagging-input.module').then(
+        module => module.TaggingInputModule
+      )
   },
   {
     path: '',
@@ -36,7 +37,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { useHash: true })],
   exports: [RouterModule]
 })
 export class AppRoutingModule {}

@@ -1,13 +1,17 @@
 <header class="dashboard-header">
   <div class="dashboard-title">Dashboard</div>
 
-  <button
-    type="button"
-    class="sign-out-button"
-    (click)="signOut()"
-  >
-    ⇥ Sign Out
-  </button>
+  <nav class="header-actions" aria-label="Application navigation">
+    <a class="header-link" routerLink="/tagging-input">Tagging Input</a>
+
+    <button
+      type="button"
+      class="sign-out-button"
+      (click)="signOut()"
+    >
+      ⇥ Sign Out
+    </button>
+  </nav>
 </header>
 
 <main class="dashboard-content">

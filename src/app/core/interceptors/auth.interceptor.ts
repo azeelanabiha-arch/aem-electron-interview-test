@@ -19,7 +19,7 @@ export class AuthInterceptor implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     const token = this.authService.getToken();
 
-    if (!token) {
+    if (!token || this.authService.isOfflineSession()) {
       return next.handle(request);
     }
 

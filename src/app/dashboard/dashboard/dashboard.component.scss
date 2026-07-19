@@ -19,6 +19,22 @@
   font-size: 18px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-link {
+  color: #aaaaaa;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.header-link:hover {
+  color: #ffffff;
+}
+
 .sign-out-button {
   border: 0;
   background: transparent;

@@ -4,6 +4,47 @@
   background-color: #ffffff;
 }
 
+.application-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  background-color: #222222;
+}
+
+.application-title,
+.header-link,
+.sign-out-button {
+  color: #aaaaaa;
+  font-size: 14px;
+}
+
+.application-title {
+  font-size: 18px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-link {
+  text-decoration: none;
+}
+
+.header-link:hover,
+.sign-out-button:hover {
+  color: #ffffff;
+}
+
+.sign-out-button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .tagging-page {
   width: 100%;
   max-width: 1150px;
@@ -104,6 +145,10 @@
 }
 
 @media (max-width: 768px) {
+  .application-header {
+    padding: 0 20px;
+  }
+
   .sample-grid {
     grid-template-columns: 1fr;
   }

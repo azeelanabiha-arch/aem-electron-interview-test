@@ -1,10 +1,17 @@
 {
-  "name": "aem-angular-test",
-  "version": "0.0.0",
+  "name": "aem-electron-interview-test",
+  "version": "1.0.0",
+  "description": "AEM Enersol Electron interview test built with Angular",
+  "author": "Nurazeela Nabiha",
+  "main": "electron/main.js",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:electron": "ng build --base-href ./",
+    "desktop": "npm run build:electron && electron .",
+    "desktop:dev": "concurrently -k \"ng serve\" \"wait-on http://localhost:4200 && electron . --serve\"",
+    "package:win": "npm run build:electron && electron-builder --win",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -22,6 +29,7 @@
     "bootstrap": "^4.6.2",
     "chart.js": "^3.9.1",
     "ng2-charts": "^4.1.1",
+    "pouchdb-browser": "^9.0.0",
     "rxjs": "~7.5.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.11.4"
@@ -32,12 +40,36 @@
     "@angular/compiler-cli": "^14.2.0",
     "@types/jasmine": "~4.0.0",
     "@types/node": "16.11.7",
+    "@types/pouchdb-browser": "^6.1.5",
+    "concurrently": "^8.2.2",
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
     "jasmine-core": "~4.3.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.1.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
-    "typescript": "~4.7.2"
+    "typescript": "~4.7.2",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.aemenersol.interview",
+    "productName": "AEM Enersol Dashboard",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/aem-angular-test/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "allowScripts": {
+    "electron@28.3.3": true,
+    "esbuild@0.15.5": true
   }
 }
